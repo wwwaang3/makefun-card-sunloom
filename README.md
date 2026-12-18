@@ -1,8 +1,8 @@
 # SUNLOOM
 
-![Bounty](https://make.fun/badge/bounty/best-card-game-20261218-0000.svg)
-![Entry](https://make.fun/badge/entry/best-card-game-20261218-0000/wwwaang3/makefun-card-sunloom.svg)
-![Rank](https://make.fun/badge/rank/best-card-game-20261218-0000/wwwaang3/makefun-card-sunloom.svg)
+[![make.fun · best-card-game-20261218-0000](https://make.fun/badge/best-card-game-20261218-0000.svg)](https://make.fun/bounty/best-card-game-20261218-0000?utm_source=github&utm_medium=readme&utm_campaign=best-card-game-20261218-0000)
+[![rank](https://make.fun/badge/best-card-game-20261218-0000/wwwaang3/makefun-card-sunloom/rank.svg)](https://make.fun/bounty/best-card-game-20261218-0000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-card-game-20261218-0000)
+[![reward](https://make.fun/badge/best-card-game-20261218-0000/wwwaang3/makefun-card-sunloom/reward.svg)](https://make.fun/bounty/best-card-game-20261218-0000?utm_source=github&utm_medium=readme&utm_campaign=best-card-game-20261218-0000)
 
 **SUNLOOM** is an offline sunlit botanical-clockwork tactical card duel built for desktop browsers with zero external assets, zero build step, and procedural HTML5 Canvas 2D art and Web Audio sound synthesis.
 
