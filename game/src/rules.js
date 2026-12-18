@@ -139,7 +139,7 @@ export function playHandCard(state, index, rng) {
         type: 'damage_rival',
         amount: res.hpDamage,
         wardBroken: res.wardBroken,
-        label: 'STEAMFLARE!',
+        label: res.wardBroken > 0 ? 'SHATTER -3!' : '-3',
         color: synergy.color,
       });
     } else if (synergy.id === 'ashroot') {

@@ -41,15 +41,15 @@ export function spawnPopup(anim, x, y, text, color = '#FFF8E2', scale = 1) {
   });
 }
 
-export function spawnBurst(anim, x, y, color, count = 14) {
+export function spawnBurst(anim, x, y, color, count = 14, downwardBias = 0) {
   for (let i = 0; i < count; i += 1) {
     const angle = (Math.PI * 2 * i) / count + (i % 3) * 0.15;
-    const speed = 70 + (i % 5) * 34;
+    const speed = downwardBias > 0 ? 40 + (i % 4) * 20 : 70 + (i % 5) * 34;
     anim.particles.push({
       x,
       y,
       vx: Math.cos(angle) * speed,
-      vy: Math.sin(angle) * speed - 20,
+      vy: Math.sin(angle) * speed + (downwardBias > 0 ? downwardBias : -20),
       size: 3 + (i % 4) * 1.4,
       color,
       age: 0,
@@ -85,15 +85,15 @@ export function consumeEvents(state, anim, audio) {
       spawnBurst(anim, lx, 386, ev.synergy ? ev.synergy.color : '#FFE084', ev.synergy ? 18 : 10);
       if (audio) audio.playCardSnap(Boolean(ev.synergy));
     } else if (ev.type === 'synergy') {
-      spawnPopup(anim, 860, 320, `${ev.synergy.name}!`, ev.synergy.glow, 1.15);
+      // Synergy name is already displayed on the woven Loom beam; show crisp effect burst
       anim.shakeAmt = Math.max(anim.shakeAmt, 5);
     } else if (ev.type === 'resonance') {
-      spawnPopup(anim, 860, 360, `${ev.resonance.title.toUpperCase()}!`, ev.resonance.glow, 1.1);
+      spawnPopup(anim, 860, 355, `${ev.resonance.title.toUpperCase()}!`, ev.resonance.glow, 1.1);
       anim.shakeAmt = Math.max(anim.shakeAmt, 4);
     } else if (ev.type === 'damage_rival') {
-      // Spawn cleanly in open space below Rival medallion
+      // Keep impact callout and particles cleanly in the green felt below Rival medallion
       spawnPopup(anim, 186, 152, ev.label || `-${ev.amount}`, ev.color || '#FFE084', 1.24);
-      spawnBurst(anim, 210, 62, ev.color || '#FF7A63', 14);
+      spawnBurst(anim, 186, 168, ev.color || '#FF7A63', 12, 24);
       if ((ev.amount ?? 0) >= 5 || (ev.wardBroken ?? 0) > 0) {
         anim.shakeAmt = Math.max(anim.shakeAmt, 7);
       }

@@ -129,10 +129,35 @@ export function stageShot(name, state, anim) {
     let safety = 0;
     while (state.phase === 'play' && safety < 25) {
       safety += 1;
-      const idx = state.player.hand.findIndex((c) => c.ward === 0 && c.heal === 0 && c.cost <= state.player.energy);
-      if (idx >= 0 && safety % 2 === 1) {
-        playCardAction(state, idx);
-        advanceSim(state, anim, 0.04);
+      if (safety === 1) {
+        // Turn 1: weave a real offensive combo (avoiding heal/ward stalls) so Defeat shows a real Best Combo & match score
+        for (let k = 0; k < 3 && state.phase === 'play'; k += 1) {
+          const prev = state.loom[state.loom.length - 1]?.card ?? null;
+          let pick = -1;
+          let best = -Infinity;
+          for (let i = 0; i < state.player.hand.length; i += 1) {
+            if (!canPlayHandCard(state, i)) continue;
+            const c = state.player.hand[i];
+            if (c.heal > 0 || c.ward >= 4) continue;
+            let sc = c.atk * 2.5 + c.shatter;
+            if (prev && detectCrossSuitSynergy(prev, c)) sc += 20;
+            if ((state.player.suitCounts[c.suit] ?? 0) === 1) sc += 10;
+            if (sc > best) {
+              best = sc;
+              pick = i;
+            }
+          }
+          if (pick < 0) break;
+          playCardAction(state, pick);
+          advanceSim(state, anim, 0.04);
+        }
+      } else {
+        // Subsequent turns: trade lightly without healing/warding so Alder closes out around turn 4-6
+        const idx = state.player.hand.findIndex((c) => c.ward === 0 && c.heal === 0 && c.cost <= state.player.energy);
+        if (idx >= 0 && safety <= 4) {
+          playCardAction(state, idx);
+          advanceSim(state, anim, 0.04);
+        }
       }
       if (state.phase === 'play') {
         endTurnAction(state);

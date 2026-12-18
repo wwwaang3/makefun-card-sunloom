@@ -397,12 +397,12 @@ export function drawCardFace(ctx, card, opts = {}) {
 
   // Center art window
   const artTop = nameTop + nameH + 4;
-  const artH = Math.round(h * 0.34);
+  const artH = Math.round(h * 0.315);
   drawCardArt(ctx, card, -w / 2 + 9, artTop, w - 18, artH);
 
-  // Bottom bold value & sub-effect strip
-  const botTop = artTop + artH + 5;
-  const botH = h / 2 - botTop - 7;
+  // Bottom bold value & sub-effect strip (generous bottom breathing room at all scales)
+  const botTop = artTop + artH + 4;
+  const botH = h / 2 - botTop - 8;
   ctx.fillStyle = suit.tint;
   roundRectPath(ctx, -w / 2 + 8, botTop, w - 16, botH, 7);
   ctx.fill();
@@ -410,21 +410,21 @@ export function drawCardFace(ctx, card, opts = {}) {
   ctx.lineWidth = 1.4;
   ctx.stroke();
 
-  const valFontSize = Math.max(18, Math.round(w * 0.215));
-  const lblFontSize = Math.max(10, Math.round(w * 0.092));
+  const valFontSize = Math.max(18, Math.round(w * 0.21));
+  const lblFontSize = Math.max(10, Math.round(w * 0.09));
   ctx.fillStyle = suit.deep;
   ctx.font = `900 ${valFontSize}px "Trebuchet MS", sans-serif`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText(card.badgeValue, -w * 0.15, botTop + botH * 0.36);
+  ctx.fillText(card.badgeValue, -w * 0.15, botTop + botH * 0.31);
 
   ctx.fillStyle = '#2A1E17';
   ctx.font = `900 ${lblFontSize}px "Trebuchet MS", sans-serif`;
-  ctx.fillText(card.badgeLabel, w * 0.18, botTop + botH * 0.35);
+  ctx.fillText(card.badgeLabel, w * 0.18, botTop + botH * 0.3);
 
   ctx.fillStyle = '#3B2B20';
-  ctx.font = `700 ${Math.max(8, Math.round(w * 0.078))}px "Trebuchet MS", sans-serif`;
-  ctx.fillText(card.subLabel, 0, botTop + botH * 0.78, w - 20);
+  ctx.font = `700 ${Math.max(8, Math.round(w * 0.076))}px "Trebuchet MS", sans-serif`;
+  ctx.fillText(card.subLabel, 0, botTop + botH * 0.69, w - 20);
 
   if (dim || !playable) {
     ctx.fillStyle = 'rgba(34, 24, 18, 0.34)';
